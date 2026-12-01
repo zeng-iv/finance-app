@@ -58,10 +58,10 @@ git push -u origin main
 
 ## 一键部署到 Vercel（前后端同域公网访问）
 
-本项目已内置 `vercel.json`、`requirements.txt` 与 `api/index.py`：
+根目录的 `vercel.json` 一起部署 Vite 前端和 FastAPI 后端，并由同一个域名提供页面与 API。
 
 1. 登录 [Vercel](https://vercel.com/)，点击 **Add New -> Project**。
-2. 选择刚刚推送的 GitHub 仓库，保持默认根目录（`.`），点击 **Deploy**。
+2. 导入现有的 GitHub 仓库，保留 **Root Directory** 为 `.`，选择 **Services**，点击 **Deploy**。
 3. 部署完成后即可获得公网链接：
    - 前端页面：`https://<你的项目>.vercel.app/`
    - 预测接口：`https://<你的项目>.vercel.app/api/predict/600519`
