@@ -1,0 +1,39 @@
+\documentclass{ctexart}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+	itle{基于 FastAPI 与 React 的多模态股市预测系统实现}
+\author{课程作业 - 系统设计与实现}
+\date{	oday}
+
+\begin{document}
+\maketitle
+
+\section{引言}
+在多模态机器交互背景下，构建实时分析系统是验证预测模型的重要环节。本文旨在设计并实现一个前后端分离的 Web 应用，实现股票代码输入、后端概率预测处理与前端可视化展示的全链路交互，以提升预测模型的交互体验与实战可用性。
+
+\section{系统设计与实现}
+本系统采用模块化设计，以确保服务的高可用与低耦合：
+
+\begin{figure}[h]
+\centering
+\begin{tabular}{ccc}
+	oprule
+前端 UI & 交互链路 & 后端服务 
+\midrule
+React 输入框 & $\xrightarrow{JSON}$ & FastAPI 路由 
+状态图表 & $\xleftarrow{Response}$ & 逻辑回归映射 
+\bottomrule
+\end{tabular}
+\caption{系统数据处理链路图}
+\end{figure}
+
+\begin{itemize}
+    \item 	extbf{后端服务（FastAPI）：} 提供高性能 RESTful API，配置 CORS 中间件，并通过注解自动生成 Swagger 交互式文档（访问 	exttt{/docs}），显著降低了 API 调用难度与维护成本。
+    \item 	extbf{前端可视化（React+Vite）：} 采用函数式组件与 Hooks 状态管理，集成 	exttt{Recharts} 对实时预测概率进行趋势渲染，并通过 	exttt{Tailwind CSS} 实现深色主题的金融美学风格。
+    \item 	extbf{健壮性策略：} 实现了从输入格式前端校验、后端异常响应处理到请求并发控制（防抖机制）的闭环逻辑。
+\end{itemize}
+
+\section{结论}
+本文通过 Vibe Coding 范式实现了基于现代 Web 栈的金融预测原型。实测结果表明，通过前后端解耦的设计，系统有效承载了多模态预测服务的实时计算与交互反馈。该原型已具备生产级版本管理基础，证明了将复杂建模逻辑转化为可交互 Web 系统的可行性与工程价值，为后续接入深层语义模型提供了可扩展的架构底座。
+\end{document}
